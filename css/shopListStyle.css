@@ -24,7 +24,7 @@
 
 #shopListTitleGrid{
     display: grid;
-    grid-template-columns: 70% auto;
+    grid-template-columns: auto auto;
     font-size: medium;
 }
 
@@ -44,6 +44,14 @@
 .editButton, .deleteButton{
   width:30px;
   height: 30px;
+  cursor: pointer;
+}
+
+.editListButton, .deleteListButton{
+  padding-left: 10px;
+  padding-top: 5px;
+  width:40px;
+  height: 40px;
   cursor: pointer;
 }
 
@@ -174,7 +182,7 @@
       flex-basis: 10%;
     }
     .col-2 {
-      flex-basis: 40%;
+      flex-basis: 80%;
     }
       /* Select Shopping List */
 

@@ -43,10 +43,61 @@ connection.connect((err) => {
 });
 
 app.get('/loadList', (req, res) => {
-    res.status(200);
+    console.log("loadList");
+    // res.status(200);
     connection.query("SELECT * from fridgful.shopping_list", function (err, result, fields) {
-        if (err) throw err;
-        console.log(result);
-        res.send(result);
+        if (err) {
+            res.send(error);
+        }
+        else{
+            console.log(result);
+            res.send(result);
+        }
+    });
+});
+
+app.get('/returnListNames', (req, res) => {
+    // res.status(200);
+    connection.query("SELECT shoplist_id, shoplist_name from fridgful.shopping_list", function (err, result, fields) {
+        if (err) {
+            res.send(error);
+        }
+        else{
+            console.log(result);
+            res.send(result);
+        }
+    });
+});
+
+app.post('/test', (req, res) => {
+    console.log('got body:', req.body);
+    // res.sendStatus(200);
+
+    console.log(JSON.stringify(req.body.listJSON));
+
+    console.log("'"+ JSON.stringify(req.body.listJSON) + "'");
+
+    connection.query("UPDATE fridgful.shopping_list SET shoplist_json = " + "'"+ JSON.stringify(req.body.listJSON) + "'" + " WHERE shoplist_id = " + req.body.listID + ";", function (err, result, fields) {
+        if (err) {
+            res.send(error);
+        }
+        else{
+            console.log("success");
+            res.send(result);
+        }
+    });
+});
+
+app.post('/updateListName', (req, res) => {
+    console.log('got body:', req.body);
+
+    connection.query("UPDATE fridgful.shopping_list SET shoplist_name = " + req.body.listName + " WHERE shoplist_id = " + req.body.listID + ";", function (err, result, fields) {
+        if (err) {
+            res.send(error);
+        }
+        else{
+            console.log("success");
+            res.send(result);
+        }
     });
 });

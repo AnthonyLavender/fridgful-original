@@ -101,7 +101,6 @@ function myFunction() {
     document.getElementById("myDropdown").classList.toggle("show");
 }
 
-
 // ShopList js 
 
 function shopListInit(){
@@ -128,9 +127,10 @@ async function loadListNames(){
     
     let i = await fetch('/loadList', fetchOptions);
     let json = await i.json();
-    // let parsei = JSON.parse(i);
     let options = '';
-
+    
+    console.log(json);
+    console.log(JSON.parse(json[0].shoplist_json));
     for (let i = 0; i < json.length; i++) {
     options += '<option value="' + json[i].shoplist_name + '" />';
     }
@@ -139,26 +139,43 @@ async function loadListNames(){
 
     datalist.innerHTML = options;
 
-    let currentListInput = document.getElementById("currentShopListLabel").addEventListener("change", loadList);
+    let test= document.querySelectorAll("option");
+
+    for(let i=0; i< test.length; i++){
+        test[i].addEventListener("click", loadList);
+    }
+    // document.getElementById("currentShopListLabel").addEventListener("change", loadList);
 }
 
-async function loadList(){
+async function loadList(event){
+    clearShopList();
     console.log("loadList");
 
     const fetchOptions = {
         method: 'GET'
       };
     
-    let i = await fetch('/loadList', fetchOptions);
-    let json = await i.json();
+    let data = await fetch('/loadList', fetchOptions);
+    let json = await data.json();
     
-    console.log(json);
-    console.log(json[0].shoplist_json);
-    let test = JSON.parse(json[0].shoplist_json);
-    console.log(test.shopping_list[1]);
+    console.log(JSON.parse(json[0].shoplist_json));
 
-    for(let i=0; i<json.length;i++){
-        let jsonList = JSON.parse(json[0].shoplist_json).shopping_list[i];
+    let optionsCounter = 0;
+
+    let currentList = document.getElementById("currentShopListLabel").value;
+
+    console.log(currentList);
+
+    for(let i=0;i<json.length;i++){
+        if(currentList == json[i].shoplist_name){
+            console.log(optionsCounter);
+            optionsCounter = i;
+        }
+    }
+    
+    for(let i=0; i<JSON.parse(json[optionsCounter].shoplist_json).length;i++){
+        console.log(i);
+        let jsonList = JSON.parse(json[optionsCounter].shoplist_json)[i];
 
         console.log(jsonList);
 
@@ -191,6 +208,15 @@ async function loadList(){
         newListItem.appendChild(deleteImage);
 
         listParentElement.appendChild(newListItem);
+    }
+}
+
+function clearShopList(){
+    let parentEle = document.getElementById("responsive-table");
+    let childrenEle = parentEle.querySelectorAll("li");
+
+    for(let i =1; i < childrenEle.length; i++){
+        parentEle.removeChild(childrenEle[i]);
     }
 }
 
@@ -266,7 +292,7 @@ function addNewShopListItem(){
     }
 
     resetAddItemInputs();
-
+    updateDbShopList();
 }
 
 function resetAddItemInputs(){
@@ -363,10 +389,8 @@ function updateShopListItem(){
     resetAddItemInputs();
     addButton.removeEventListener("click", updateShopListItem);
     addButton.addEventListener("click" , addNewShopListItem);
-    // Remove update eventlisteners 
-    // Re apply old event listeners
+    updateDbShopList();
 }
-
 
 function deleteShopListItem(){
     let eventEle = event.target;
@@ -378,10 +402,99 @@ function deleteShopListItem(){
     parentElement.style.display = "none";
 
     deletedItem = parentElement;
+
+    updateDbShopList();
 }
 
 function undoDelete(){
     deletedItem.style.display = "flex";
+}
+
+async function updateDbShopList(){
+    const fetchOptions = {
+        method: 'GET'
+      };
+    
+    let data = await fetch('/returnListNames', fetchOptions);
+    let json = await data.json();
+    
+    let optionsCounter = 0;
+
+    let currentList = document.getElementById("currentShopListLabel").value;
+    
+    console.log(json);
+
+    for(let i=0;i<json.length;i++){
+        if(currentList == json[i].shoplist_name){
+            console.log(optionsCounter);
+            optionsCounter = i;
+        }
+    }
+    
+    let currentListId = json[optionsCounter].shoplist_id;
+    console.log(currentListId);
+
+    let ingNameEles = document.getElementsByClassName("col-1");
+    let quantityValueEles = document.getElementsByClassName("col-2");
+
+    let newListData = [];
+    let negativeIndex = 1;
+    for(let i=1; i <ingNameEles.length; i++){
+        if(ingNameEles[i].parentElement.style.display != "none"){
+            newListData[i-negativeIndex] = {ingName: ingNameEles[i].textContent, quantity: quantityValueEles[i].textContent, measurement: "NA"};
+        }
+        else{
+            negativeIndex++;
+        }
+        
+    }
+
+    let formattedJSON = {
+        listID: currentListId,
+        listJSON: newListData
+    }
+
+    const updateRequest = {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(formattedJSON)
+    }
+
+    fetch('/test', updateRequest);
+
+}
+
+function updateListName(){
+    let userInput = document.getElementById("currentShopListLabel").value;
+
+    if(userInput && checkListName(userInput) == true){
+        console.log(userInput);
+    }
+    else{
+        console.log("empty");
+    }
+    // update
+}
+
+function checkListName(name){
+    let currentNameList = document.querySelectorAll("option");
+
+    for(let i =0; i < currentNameList.length; i++){
+        if(name == currentNameList[i].value){
+            return false;
+        }
+    }
+    return true;
+}
+
+function deleteList(){
+
+}
+
+function createList(){
+
 }
 
 // Recipe Search Script 
