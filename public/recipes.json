@@ -1,0 +1,7 @@
+[
+  {"name":"Tomato chickpea stew","meal":"Dinner","ingredients":["chickpeas","tomatoes","onion","cumin"],"description":"A one-pot stew with tomatoes and warm spices."},
+  {"name":"Lemon couscous salad","meal":"Lunch","ingredients":["couscous","cucumber","lemon","parsley"],"description":"A quick salad with fresh herbs and lemon."},
+  {"name":"Apple and cinnamon oats","meal":"Breakfast","ingredients":["oats","apple","cinnamon","milk"],"description":"Warm porridge with apple and cinnamon."},
+  {"name":"Chicken and tomato curry","meal":"Dinner","ingredients":["chicken","tomatoes","garlic","garam masala"],"description":"A tomato-based curry to serve with rice."},
+  {"name":"White bean toast","meal":"Lunch","ingredients":["white beans","bread","lemon","garlic"],"description":"Crushed beans with lemon and garlic on toast."}
+]

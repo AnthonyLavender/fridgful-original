@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recipe search | Fridgful Original</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/script.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="/"><img src="/img/logo.png" alt="" width="30" height="30">Fridgful Original</a>
+      <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/ShopList.html">Shopping lists</a>
+        <a href="/RecipeSearch.html" aria-current="page">Recipe search</a>
+      </nav>
+    </div>
+  </header>
+
+<main data-page="recipes">
+  <h1>Recipe search</h1>
+  <form id="recipe-form" class="inline recipe-form">
+    <div><label for="recipe-query">Recipe or ingredient</label><input id="recipe-query" name="q" maxlength="120"></div>
+    <div>
+      <label for="meal-type">Meal type</label>
+      <select id="meal-type" name="meal">
+        <option value="">All meals</option><option>Breakfast</option><option>Lunch</option><option>Dinner</option>
+      </select>
+    </div>
+    <button>Search</button>
+  </form>
+  <p id="recipe-status" role="status" aria-live="polite"></p>
+  <div id="recipe-results"></div>
+</main>
+  <footer>Fridgful Original · University project</footer>
+</body>
+</html>

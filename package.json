@@ -1,17 +1,10 @@
 {
-  "name": "fridgful",
+  "name": "fridgful-original",
   "version": "1.0.0",
-  "description": "",
-  "main": "server.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
-  },
-  "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "body-parser": "^1.19.0",
-    "express": "^4.17.1",
-    "mysql": "^2.18.1"
-  }
+  "private": true,
+  "description": "The original Fridgful shopping-list and recipe-search prototype.",
+  "license": "MIT",
+  "engines": { "node": ">=24" },
+  "scripts": { "start": "node server.js", "test": "node --test" },
+  "dependencies": { "express": "^5.3.0" }
 }

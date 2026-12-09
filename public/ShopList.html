@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopping lists | Fridgful Original</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/script.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="/"><img src="/img/logo.png" alt="" width="30" height="30">Fridgful Original</a>
+      <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/ShopList.html" aria-current="page">Shopping lists</a>
+        <a href="/RecipeSearch.html">Recipe search</a>
+      </nav>
+    </div>
+  </header>
+
+<main data-page="shopping">
+  <h1>Shopping lists</h1>
+  <p id="shop-status" role="status" aria-live="polite"></p>
+  <div class="shop-grid">
+    <section aria-labelledby="lists-heading">
+      <h2 id="lists-heading">Lists</h2>
+      <form id="list-form">
+        <fieldset>
+          <label for="list-name">New list name</label>
+          <div class="inline">
+            <input id="list-name" required maxlength="60">
+            <button>Create list</button>
+          </div>
+        </fieldset>
+      </form>
+      <div class="list-controls">
+        <label for="list-select">Current list</label>
+        <select id="list-select" disabled></select>
+        <div class="inline">
+          <button id="rename-list" class="secondary" type="button" disabled>Rename</button>
+          <button id="delete-list" class="secondary" type="button" disabled>Delete list</button>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="items-heading">
+      <h2 id="items-heading">Ingredients</h2>
+      <form id="item-form">
+        <fieldset id="item-fields" disabled>
+          <div class="inline item-inputs">
+            <div><label for="item-name">Ingredient</label><input id="item-name" required maxlength="80"></div>
+            <div><label for="item-quantity">Quantity</label><input id="item-quantity" placeholder="e.g. 2 tins" required maxlength="40"></div>
+          </div>
+          <div class="inline">
+            <button id="save-item">Add ingredient</button>
+            <button id="cancel-edit" class="secondary" type="button" hidden>Cancel edit</button>
+          </div>
+        </fieldset>
+      </form>
+      <ul id="shopping-items"></ul>
+    </section>
+  </div>
+</main>
+  <footer>Fridgful Original · University project</footer>
+</body>
+</html>
